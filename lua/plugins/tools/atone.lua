@@ -1,5 +1,3 @@
-local ui = require('config.ui')
-
 ---@type LazySpec
 return {
   {
@@ -8,7 +6,7 @@ return {
     opts = {
       layout = {
         direction = 'right',
-        width = ui.sidebar_width,
+        width = 40,
       },
       ui = {
         compact = true,

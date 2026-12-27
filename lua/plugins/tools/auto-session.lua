@@ -5,8 +5,7 @@ return {
     lazy = false,
     opts = function()
       return {
-        -- Startup commands such as :DiffEditor own the initial layout.
-				-- Nix wrappers use --cmd to set variables, so only -c and +cmd affect restore.
+        -- Preserve the layout requested by -c and +cmd. Nix wrappers also use --cmd.
         auto_restore = not vim.iter(vim.v.argv):any(function(arg)
           return arg == '-c' or vim.startswith(arg, '+')
         end),
@@ -22,7 +21,6 @@ return {
         close_unsupported_windows = { preserve_buftypes = { '' } },
         purge_after_minutes = 20160, -- two weeks
         continue_restore_on_error = false,
-        lazy_support = true,
         legacy_cmds = false,
       }
     end,
