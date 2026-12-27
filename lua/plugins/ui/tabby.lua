@@ -15,7 +15,7 @@ return {
             hl = tab.is_current() and 'TabLineSel' or 'TabLine',
           }
         end),
-        { { ' ', hl = 'TabLineSel' } },
+        line.spacer(),
         hl = 'TabLineFill',
       }
     end,

@@ -31,6 +31,15 @@ assert(vim.fn.maparg('<C-S>', 'i', false, true).desc:find('Save'))
 assert(vim.deep_equal(require('lint').linters_by_ft["yaml.ghaction"], { 'actionlint' }))
 assert(vim.deep_equal(require('conform').formatters_by_ft.cpp, { 'clang-format' }))
 
+local tabline = vim.api.nvim_eval_statusline(vim.o.tabline, {
+  use_tabline = true,
+  highlights = true,
+})
+assert(
+  tabline.highlights[#tabline.highlights].group == 'TabLineFill',
+  'Selected tab color extends into unused space'
+)
+
 local function highlight(name)
   return vim.api.nvim_get_hl(0, { name = name, link = false })
 end
