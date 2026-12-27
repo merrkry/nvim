@@ -2,12 +2,7 @@
 return {
   {
     'Bekaboo/dropbar.nvim',
-    lazy = false, -- builtin
-    -- optional, but required for fuzzy finder support
-		-- dependencies = {
-		--   'nvim-telescope/telescope-fzf-native.nvim',
-		--   build = 'make'
-		-- },
+    lazy = false,
     config = function()
       local dropbar = require('dropbar.api')
       vim.keymap.set('n', '<Leader>;', dropbar.pick, { desc = 'Pick symbols in winbar' })

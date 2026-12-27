@@ -13,7 +13,6 @@ return {
           transparent = true,
           solid = true,
         },
-        -- no_italic = true,
         styles = {
           comments = {},
         },

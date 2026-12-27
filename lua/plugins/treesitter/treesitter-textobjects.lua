@@ -5,11 +5,5 @@ return {
     branch = 'main',
     dependencies = { 'nvim-treesitter/nvim-treesitter' },
     -- mini.ai reads this plugin's textobjects queries directly.
-		-- opts = {
-		-- 	select = {
-		-- 		lookahead = true,
-		-- 		include_surrounding_whitespace = false,
-		-- 	},
-		-- },
   },
 }

@@ -25,8 +25,6 @@ for _, mapping in ipairs(pickers) do
 end
 
 vim.keymap.set('n', '<leader>r', vim.lsp.buf.rename, { desc = 'Rename symbol' })
--- Handled by tiny-code-action.nvim.
--- vim.keymap.set("n", "<leader>a", vim.lsp.buf.code_action, { desc = "Show code actions" })
 vim.keymap.set('n', '<leader>A', vim.lsp.codelens.run, { desc = 'Run codelens command' })
 -- Same keybinding but set manually to avoid accidentally falling back to `keywordprg`.
 vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'Show hover information' })

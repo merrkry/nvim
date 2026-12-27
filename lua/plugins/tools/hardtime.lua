@@ -7,7 +7,7 @@ return {
     opts = {
       notification = false,
       disable_mouse = false,
-      -- https://github.com/m4xshen/hardtime.nvim/blob/6d7664d5bdfaea44c5f50b29f5239fab7b00c273/lua/hardtime/config.lua#L50-L61
+      -- Keep the hints and report without blocking repeated movement or arrow keys.
       restricted_keys = {
         ["h"] = false,
         ["j"] = false,

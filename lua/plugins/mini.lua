@@ -25,7 +25,7 @@ return {
         i = gen_ts_ai_pair('conditional'),
         I = gen_ts_ai_pair('loop'),
         -- p: builtin paragraph
-				-- q: builtin " ' `
+        -- q: builtin " ' `
         r = gen_ts_ai_pair('return'),
         s = gen_ts_ai_pair('statement'),
         -- t: builtin tag

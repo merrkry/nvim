@@ -5,7 +5,6 @@ return {
       build = {
         executable = 'latexmk',
         args = { '-pdf', '-interaction=nonstopmode', '-synctex=1', '-pv', '%f' },
-        -- onSave = true, # TODO: command to toggle build on save, maybe also include `-pv` dynamically.
         forwardSearchAfter = false,
       },
       forwardSearch = {
