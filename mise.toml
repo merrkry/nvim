@@ -75,6 +75,7 @@ run = [
   "mise run dev -- -l tests/integration/startup.lua",
   "mise run dev -- -l tests/integration/auto-save.lua",
   "mise run dev -- -l tests/integration/vscode.lua",
+  "mise run dev -- -l tests/integration/fyler.lua",
   "mise run dev -- -l tests/integration/comments.lua",
   "mise run dev -- -l tests/integration/treesitter.lua",
 ]
