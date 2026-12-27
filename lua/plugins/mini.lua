@@ -5,7 +5,7 @@ return {
 	config = function()
 		local ai = require("mini.ai")
 		---@param name string
-		---@return table
+		---@return function
 		local function gen_ts_ai_pair(name)
 			return ai.gen_spec.treesitter({
 				a = "@" .. name .. ".outer",

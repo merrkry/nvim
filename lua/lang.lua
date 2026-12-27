@@ -31,8 +31,8 @@ local languages = {
 	{
 		ft = { "lua" },
 		lsp = { "emmylua_ls" },
-		formatters = { "stylua" },
-		lineWidth = 120,
+		formatters = { "luafmt" },
+		lineWidth = 100,
 	},
 	{
 		ft = { "markdown" },
@@ -66,7 +66,8 @@ local languages = {
 local M = {
 	default_lsps = { "typos_lsp" },
 	treesitter_excludes = {},
-	by_ft = {}, ---@type table<string, LangEntry>
+	---@type table<string, LangEntry>
+	by_ft = {},
 	formatters_by_ft = {},
 	linters_by_ft = {},
 }

@@ -1,46 +1,43 @@
+[tool_alias]
+emmylua_check.backend = "github:EmmyLuaLs/emmylua-analyzer-rust"
+luafmt.backend = "github:EmmyLuaLs/emmylua-analyzer-rust"
+
 [tools]
 neovim = "0.13.0"
-stylua = "2.6.0"
 tree-sitter = "0.27.3"
-
-[tools."github:EmmyLuaLs/emmylua-analyzer-rust"]
-version = "0.25.1"
-
-[tools."github:EmmyLuaLs/emmylua-analyzer-rust".platforms]
-linux-x64 = { asset_pattern = "emmylua_check-linux-x64.tar.gz" }
-linux-arm64 = { asset_pattern = "emmylua_check-linux-aarch64-glibc.2.17.tar.gz" }
-macos-x64 = { asset_pattern = "emmylua_check-darwin-x64.tar.gz" }
-macos-arm64 = { asset_pattern = "emmylua_check-darwin-arm64.tar.gz" }
-windows-x64 = { asset_pattern = "emmylua_check-win32-x64.zip" }
-windows-arm64 = { asset_pattern = "emmylua_check-win32-arm64.zip" }
-
-[tasks.check]
-description = "Run Neovim config static checks and tests"
-run = "stylua --check . && emmylua_check --warnings-as-errors . && nvim --headless -u NONE -l tests/run.lua"
+emmylua_check = { version = "0.25.1", matching = "emmylua_check-" }
+luafmt = { version = "0.25.1", matching = "luafmt-" }
 
 [tasks.format]
-description = "Format Neovim config"
-run = "stylua ."
+run = "luafmt --recursive --write ."
+
+[tasks.check]
+env = { NVIM_APPNAME = "nvim-check" }
+run = [
+  "luafmt --recursive --check .",
+  "nvim -l tests/run.lua",
+]
 
 [tasks.dev]
-description = "Run Neovim with this checkout as the config of the nvim-dev appname"
+description = "Use this checkout with isolated Neovim data"
 raw = true
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
 link="${XDG_CONFIG_HOME:-$HOME/.config}/nvim-dev"
-if [[ -e "$link" && ! -L "$link" ]]; then
-  echo "error: $link exists and is not a symbolic link" >&2
+mkdir -p "$(dirname "$link")"
+if [[ ! -e "$link" && ! -L "$link" ]]; then
+  ln -s "{{config_root}}" "$link"
+elif [[ ! "$link" -ef "{{config_root}}" ]]; then
+  echo "$link points to another configuration" >&2
   exit 1
 fi
-mkdir -p "$(dirname "$link")"
-ln -sfn "{{config_root}}" "$link"
 NVIM_APPNAME=nvim-dev exec nvim "$@"
 '''
 
-[tasks.update-plugins]
-description = "Update lazy.nvim plugins and the checkout's lockfile"
-run = 'mise run dev -- --headless "+Lazy! sync" +qa'
+[tasks.plugins]
+description = "Manage nvim-dev plugins without opening an editor"
+run = 'mise run dev -- -l scripts/plugins.lua'
 
 [tasks.clean]
 description = "Remove the data, cache, and state of a Neovim appname, and its config if it is a link"

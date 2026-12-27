@@ -1,7 +1,8 @@
-vim.diagnostic.config({
+---@type vim.diagnostic.Opts
+local options = {
 	severity_sort = true,
-	float = { border = vim.o.winborder, source = true },
-	underline = { severity = { min = vim.diagnostic.severity.ERROR } },
+	float = { source = true },
+	underline = { severity = vim.diagnostic.severity.ERROR },
 	signs = {
 		-- Read by tiny-inline-diagnostic.nvim and statuscolumn.
 		text = {
@@ -27,7 +28,8 @@ vim.diagnostic.config({
 	-- 	end,
 	-- },
 	update_in_insert = false,
-})
+}
+vim.diagnostic.config(options)
 
 -- https://github.com/zed-industries/zed/blob/main/assets/themes/one/one.json
 vim.api.nvim_set_hl(0, "DiagnosticError", { fg = "#d07277" })
@@ -44,9 +46,9 @@ vim.keymap.set("n", "<leader>k", function()
 end, { desc = "Show diagnostics" })
 
 vim.keymap.set("n", "<leader>d", function()
-	Snacks.picker("diagnostics_buffer")
+	Snacks.picker.pick("diagnostics_buffer")
 end, { desc = "Open diagnostics picker" })
 
 vim.keymap.set("n", "<leader>D", function()
-	Snacks.picker("diagnostics")
+	Snacks.picker.pick("diagnostics")
 end, { desc = "Open workspace diagnostics picker" })

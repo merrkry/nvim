@@ -130,7 +130,7 @@ function M.setup(opts)
 			columns[win] = vim.api.nvim_win_call(win, function()
 				local max_width = longest_line(buf)
 				local left = vim.fn.winsaveview().leftcol
-				local visible = vim.api.nvim_win_get_width(win) - vim.fn.getwininfo(win)[1].textoff
+				local visible = vim.api.nvim_win_get_width(win) - assert(vim.fn.getwininfo(win)[1]).textoff
 				local result = {}
 				for _, width in ipairs(widths_for(buf)) do
 					-- The guide starts after `width` display cells, at the next cell's left edge.

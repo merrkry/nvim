@@ -10,7 +10,7 @@ vim.go.loadplugins = true
 dofile("init.lua")
 
 local config = require("lazy.core.config")
-assert(config.plugins["mini.nvim"] and config.plugins["ts-install.nvim"])
+assert(config.plugins["mini.nvim"]._.loaded and config.plugins["ts-install.nvim"]._.loaded)
 assert(vim.list_contains(vim.api.nvim_list_runtime_paths(), data .. "/site"))
 -- Reuse the standalone install before the scheduled batch starts.
 for _, dir in ipairs({ "queries", "parser" }) do

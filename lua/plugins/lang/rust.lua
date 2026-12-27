@@ -23,8 +23,7 @@ return {
 			vim.g.rustaceanvim = function()
 				return {
 					server = {
-						---@diagnostic disable-next-line: undefined-field
-						default_settings = vim.lsp.config["rust_analyzer"].settings,
+						default_settings = assert(vim.lsp.config["rust_analyzer"]).settings,
 					},
 				}
 			end

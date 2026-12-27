@@ -1,3 +1,5 @@
+local lang = require("lang")
+
 ---@type LazySpec
 return {
 	{
@@ -6,8 +8,10 @@ return {
 		main = "wrap_guides",
 		lazy = false,
 		opts = {
+			---@param buf integer
 			widths = function(buf)
-				local config = require("lang").by_ft[vim.bo[buf].filetype]
+				local ft = vim.bo[buf].filetype
+				local config = lang.by_ft[ft]
 				return config and config.lineWidth or 100
 			end,
 		},
@@ -21,7 +25,7 @@ return {
 			vscode = not not vim.g.vscode,
 			ensure_installed = { "bash", "comment", "diff", "lua", "luadoc", "query", "regex", "vim", "vimdoc" },
 			for_filetype = function(ft)
-				local entry = require("lang").by_ft[ft]
+				local entry = lang.by_ft[ft]
 				return entry and entry.treesitter
 			end,
 		},

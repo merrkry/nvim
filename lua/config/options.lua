@@ -41,7 +41,7 @@ vim.api.nvim_create_autocmd("FileType", {
 		-- Hitting <CR> inherits comment environment.
 		vim.opt.formatoptions:append("r")
 		-- Hitting o/O gives blank new line.
-		vim.opt.formatoptions:remove({ "o" })
+		vim.opt.formatoptions:remove("o")
 	end,
 })
 

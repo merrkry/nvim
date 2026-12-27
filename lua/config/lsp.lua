@@ -19,7 +19,7 @@ local pickers = {
 for _, mapping in ipairs(pickers) do
 	local key, source, desc = unpack(mapping)
 	vim.keymap.set("n", key, function()
-		Snacks.picker(source)
+		Snacks.picker.pick(source)
 	end, { desc = desc })
 end
 
@@ -56,7 +56,7 @@ vim.api.nvim_set_hl(0, "@lsp.type.variable.rust", { link = "@variable" })
 vim.lsp.config("*", {
 	capabilities = require("blink.cmp").get_lsp_capabilities(),
 	before_init = function(_, config)
-		require("codesettings").with_local_settings(config.name, config)
+		require("codesettings").with_local_settings(assert(config.name), config)
 	end,
 })
 vim.lsp.log.set_level(vim.log.levels.OFF)

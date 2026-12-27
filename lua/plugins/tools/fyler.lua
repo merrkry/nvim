@@ -77,7 +77,7 @@ return {
 						end
 					end
 
-					require("fyler").open({ kind = "split_right_most" })
+					vim.cmd.Fyler("kind=split_right_most")
 				end,
 				desc = "Open file explorer",
 			},

@@ -1,7 +1,7 @@
 vim.opt.rtp:prepend(".")
 local ts = vim.treesitter
 local text = "TODO: FIXME #123 https://example.com"
-local parser = assert(ts.get_string_parser(text, "comment"))
+local parser = ts.get_string_parser(text, "comment")
 local query = assert(ts.query.get("comment", "highlights"))
 local matches = {}
 for id, node, metadata in query:iter_captures(parser:parse()[1]:root(), text) do

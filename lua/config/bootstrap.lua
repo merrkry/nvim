@@ -32,10 +32,12 @@ end
 
 -- lazy.nvim rebuilds runtimepath from existing directories before parsers are installed.
 vim.fn.mkdir(vim.fn.stdpath("data") .. "/site", "p")
-require("lazy").setup({
+local opts = {
+	local_spec = false,
 	spec = { { import = "plugins" } },
 	defaults = { cond = enabled },
 	dev = { path = vim.fn.stdpath("config") .. "/local" },
 	rocks = { enabled = false },
 	change_detection = { enabled = false },
-})
+}
+return opts --[[@as LazyConfig]]

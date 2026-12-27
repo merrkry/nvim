@@ -138,7 +138,7 @@ vim.bo[patch].indentexpr = "42"
 vim.bo[patch].filetype = "diff"
 assert(highlighted(patch) and vim.bo[patch].indentexpr == "42")
 vim.cmd.buffer(patch)
-assert(vim.wo.foldmethod == "expr")
+assert(api.nvim_get_option_value("foldmethod", { win = 0 }) == "expr")
 
 opts.vscode = true
 installer.setup(opts)

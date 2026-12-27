@@ -2,8 +2,7 @@ local file_filters = require("utils.file_filters")
 
 ---@param cwd string
 local function open(cwd)
-	local opts = file_filters.file_picker_options()
-	opts.cwd = cwd
+	local opts = vim.tbl_extend("force", file_filters.file_picker_options(), { cwd = cwd })
 	require("neural-open").open(opts)
 end
 
@@ -32,7 +31,7 @@ return {
 					else
 						target = vim.uv.cwd()
 					end
-					open(target)
+					open(assert(target))
 				end,
 				desc = "Open file picker at LSP workspace root",
 			},

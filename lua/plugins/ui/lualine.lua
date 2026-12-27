@@ -3,8 +3,7 @@ return {
 	{
 		"nvim-lualine/lualine.nvim",
 		event = "VeryLazy",
-		config = function()
-			require("lualine").setup({
+		opts = {
 				options = {
 					theme = "auto",
 				},
@@ -22,7 +21,6 @@ return {
 						},
 					},
 				},
-			})
-		end,
+			},
 	},
 }
