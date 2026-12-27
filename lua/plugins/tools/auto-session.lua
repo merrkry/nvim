@@ -3,10 +3,6 @@ return {
   {
     'rmagatti/auto-session',
     lazy = false,
-    init = function()
-      -- Skip unnamed and special windows when writing sessions, including :restart.
-      vim.o.sessionoptions = 'curdir,folds,tabpages,winsize,winpos,localoptions'
-    end,
     opts = function()
       return {
         -- Startup commands such as :DiffEditor own the initial layout.

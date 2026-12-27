@@ -86,4 +86,14 @@ for _, entry in ipairs(languages) do
 end
 M.default_lsps = vim.list.unique(M.default_lsps)
 
+function M.setup()
+  vim.filetype.add({
+    pattern = {
+      ['.*/%.github/workflows/.*%.ya?ml'] = 'yaml.ghaction',
+      ['.*%.ya?ml%.enc'] = 'yaml',
+    },
+  })
+  vim.treesitter.language.register('latex', { 'cls', 'sty' })
+end
+
 return M

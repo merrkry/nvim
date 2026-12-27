@@ -12,22 +12,27 @@ if not vim.uv.fs_stat(path) then
 end
 vim.opt.rtp:prepend(path)
 
--- Both profiles share the lockfile and plugin root. Keep standalone specs
--- visible to lazy.nvim so a sync from VS Code cannot remove them.
+-- Use cond so reduced profiles never clean standalone plugins from the shared installation.
+local mode = require('config.platform').mode
 local function enabled(plugin)
-  return not vim.g.vscode
-    or vim.list_contains({
-      'lazy.nvim',
-      'mini.nvim',
-      'hop.nvim',
-      'im-switch.nvim',
-      'plenary.nvim',
-      'nvim-surround',
-      'nvim-treesitter',
-      'ts-install.nvim',
-      'nvim-treesitter-textobjects',
-      'nvim-tree-pairs',
-    }, plugin.name)
+  if mode == 'full' then
+    return true
+  end
+  if mode == 'minimal' and (plugin.name == 'catppuccin' or plugin.name == 'better-escape.nvim') then
+    return true
+  end
+  return vim.list_contains({
+    'lazy.nvim',
+    'mini.nvim',
+    'hop.nvim',
+    'im-switch.nvim',
+    'plenary.nvim',
+    'nvim-surround',
+    'nvim-treesitter',
+    'ts-install.nvim',
+    'nvim-treesitter-textobjects',
+    'nvim-tree-pairs',
+  }, plugin.name)
 end
 
 -- lazy.nvim rebuilds runtimepath from existing directories before parsers are installed.

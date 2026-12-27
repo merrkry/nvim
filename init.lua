@@ -1,14 +1,15 @@
 vim.g.mapleader = ' '
 vim.g.maplocalleader = '\\'
 
--- Neovim caches its backend on first clipboard access.
-require('config.clipboard')
 require('config.options')
+require('config.keymaps')
+require('lang').setup()
+
 local opts = require('config.bootstrap')
 require('lazy').setup(opts)
+require('config.autocmds')
 require('config.commands')
-require('config.keymaps')
-if not vim.g.vscode then
+if require('config.platform').mode == 'full' then
   require('config.diagnostics')
   require('config.lsp')
 end

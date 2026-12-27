@@ -1,5 +1,5 @@
 vim.opt.rtp:prepend('.')
-require('config.options')
+require('lang').setup()
 
 local function filetype(filename)
   return vim.filetype.match({ filename = filename })

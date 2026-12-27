@@ -65,11 +65,11 @@ return {
     },
     keys = {
       {
-        '\\d',
+        '<localleader>D',
         function()
           require('tiny-inline-diagnostic').toggle()
         end,
-        desc = 'Toggle diagnostics',
+        desc = 'Toggle inline diagnostics',
       },
     },
   },

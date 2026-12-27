@@ -39,13 +39,22 @@ local function lock()
   return vim.json.decode(table.concat(vim.fn.readfile(lockfile), '\n'))
 end
 
-local files = { 'lua/config/bootstrap.lua', 'lua/plugins/manager.lua', 'lazy-lock.json' }
+local files = {
+  'lua/config/bootstrap.lua', 'lua/config/platform.lua', 'lua/config/options.lua',
+  'lua/config/keymaps.lua', 'lua/config/autocmds.lua', 'lua/config/save.lua',
+  'lua/plugins/manager.lua', 'lazy-lock.json',
+}
 for _, file in ipairs(files) do
   vim.fn.mkdir(vim.fs.dirname(config .. '/' .. file), 'p')
   assert(vim.uv.fs_copyfile(file, config .. '/' .. file))
 end
 write(
-  config .. '/init.lua', [[
+  config .. '/init.lua',
+  [[
+vim.g.mapleader = ' '
+require('config.options')
+require('config.keymaps')
+require('config.autocmds')
 local opts = require('config.bootstrap')
 require('lazy').setup(opts)
 ]]
@@ -62,6 +71,20 @@ env.GIT_CONFIG_VALUE_0 = 'https://github.com/folke/lazy.nvim.git'
 assert(manage('list'):find('lazy.nvim', 1, true))
 manage('restore', 'lazy.nvim')
 assert(exec({ 'git', '-C', plugins .. 'lazy.nvim', 'rev-parse', 'HEAD' }) == revision)
+
+for _, vscode in ipairs({ 0, 1 }) do
+  local output = exec({
+    vim.v.progpath,
+    '--headless',
+    '-i',
+    'NONE',
+    '--cmd',
+    'let g:vscode = ' .. vscode,
+    '+luafile tests/integration/editor.lua',
+    '+qa!',
+  })
+  assert(output == 'ok', output)
+end
 
 local origin = root .. '/upstream'
 local function git(dir, ...)

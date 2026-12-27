@@ -33,11 +33,10 @@ return {
       search_method = 'cover',
     })
     require('mini.splitjoin').setup()
-    if vim.g.vscode then
+    if require('config.platform').mode == 'vscode' then
       return
     end
 
-    require('mini.basics').setup({ mappings = { windows = true, move_with_alt = true } })
     local icons = require('mini.icons')
     icons.setup()
     icons.mock_nvim_web_devicons()

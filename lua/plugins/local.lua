@@ -22,7 +22,7 @@ return {
     main = 'ts_install',
     dependencies = { 'nvim-treesitter/nvim-treesitter' },
     opts = {
-      vscode = not not vim.g.vscode,
+      vscode = require('config.platform').mode == 'vscode',
       ensure_installed = {
         'bash',
         'comment',
