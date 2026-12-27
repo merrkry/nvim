@@ -1,7 +1,7 @@
 [tools]
-neovim = "0.12.6"
+neovim = "0.13.0"
 stylua = "2.6.0"
-tree-sitter = "0.27.2"
+tree-sitter = "0.27.3"
 
 [tools."github:EmmyLuaLs/emmylua-analyzer-rust"]
 version = "0.25.1"

@@ -29,7 +29,6 @@ vim.o.scrolloff = 8
 vim.o.laststatus = 3 -- always and ONLY the last window
 
 vim.o.swapfile = false
-vim.o.autoread = true
 
 vim.o.showtabline = 2 -- always
 

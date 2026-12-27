@@ -72,6 +72,17 @@ return {
 			local group = vim.api.nvim_create_augroup("autosave", {})
 
 			vim.api.nvim_create_autocmd("User", {
+				pattern = "AutoSaveWritePost",
+				group = group,
+				callback = function(event)
+					local buf = event.data.saved_buffer
+					if not vim.bo[buf].modified then
+						require("config.save").watch(buf)
+					end
+				end,
+			})
+
+			vim.api.nvim_create_autocmd("User", {
 				pattern = "AutoSaveEnable",
 				group = group,
 				callback = function(_opts)

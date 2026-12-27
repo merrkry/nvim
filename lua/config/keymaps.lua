@@ -9,8 +9,8 @@ end
 
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
-vim.keymap.set("n", "<C-s>", "<Cmd>silent! noautocmd update | redraw<CR>", { desc = "Save" })
-vim.keymap.set("x", "<C-s>", "<Esc><Cmd>silent! noautocmd update | redraw<CR>", { desc = "Save and go to Normal mode" })
+vim.keymap.set("n", "<C-s>", require("config.save").update, { desc = "Save without hooks" })
+vim.keymap.set("x", "<C-s>", "<Esc><C-s>", { remap = true, desc = "Save and go to Normal mode" })
 
 vim.keymap.set({ "n" }, "<leader>l", function()
 	-- Save all buffers to work with linters that don't rely on stdin,
