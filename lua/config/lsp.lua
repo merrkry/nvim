@@ -49,10 +49,6 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
--- Highlight `{}` and `{var}` in Rust format strings.
-vim.api.nvim_set_hl(0, '@lsp.type.formatSpecifier.rust', { link = '@punctuation.bracket' })
-vim.api.nvim_set_hl(0, '@lsp.type.variable.rust', { link = '@variable' })
-
 vim.lsp.config('*', {
   capabilities = require('blink.cmp').get_lsp_capabilities(),
   before_init = function(_, config)

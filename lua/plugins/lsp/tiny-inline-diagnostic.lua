@@ -4,7 +4,7 @@ return {
   event = 'VeryLazy',
   opts = {
     preset = 'simple',
-    hi = { mixing_color = '#282C33' },
+    hi = { mixing_color = 'CursorLine' },
     blend = { factor = 26 / 255 },
     options = {
       show_code = false,

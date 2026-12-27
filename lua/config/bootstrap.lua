@@ -18,7 +18,7 @@ local function enabled(plugin)
   if mode == 'full' then
     return true
   end
-  if mode == 'minimal' and (plugin.name == 'catppuccin' or plugin.name == 'better-escape.nvim') then
+  if mode == 'minimal' and (plugin.name == 'onedark.nvim' or plugin.name == 'better-escape.nvim') then
     return true
   end
   return vim.list_contains({

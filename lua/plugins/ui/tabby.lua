@@ -12,7 +12,7 @@ return {
             ' ',
             tab.name(),
             ' ',
-            hl = tab.is_current() and 'TabLineSel' or { bg = '#333333' },
+            hl = tab.is_current() and 'TabLineSel' or 'TabLine',
           }
         end),
         { { ' ', hl = 'TabLineSel' } },

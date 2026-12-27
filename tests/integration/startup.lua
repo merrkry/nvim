@@ -31,6 +31,21 @@ assert(vim.fn.maparg('<C-S>', 'i', false, true).desc:find('Save'))
 assert(vim.deep_equal(require('lint').linters_by_ft["yaml.ghaction"], { 'actionlint' }))
 assert(vim.deep_equal(require('conform').formatters_by_ft.cpp, { 'clang-format' }))
 
+local function highlight(name)
+  return vim.api.nvim_get_hl(0, { name = name, link = false })
+end
+
+local error_color = highlight('DiagnosticError').fg
+vim.o.background = 'light'
+vim.o.background = 'dark'
+assert(
+  highlight('DiagnosticError').fg == error_color, 'Background toggle changed diagnostic colors'
+)
+assert(
+  vim.deep_equal(highlight('@lsp.type.formatSpecifier.rust'), highlight('@punctuation.bracket'))
+)
+assert(vim.deep_equal(highlight('@lsp.type.variable.rust'), highlight('@variable')))
+
 local pairs_plugin = require('blink.pairs')
 assert(pairs_plugin.library_available(), 'Missing blink.pairs library')
 pairs_plugin.download = function()

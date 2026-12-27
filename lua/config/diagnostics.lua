@@ -17,12 +17,6 @@ local options = {
 }
 vim.diagnostic.config(options)
 
--- https://github.com/zed-industries/zed/blob/main/assets/themes/one/one.json
-vim.api.nvim_set_hl(0, 'DiagnosticError', { fg = '#d07277' })
-vim.api.nvim_set_hl(0, 'DiagnosticWarn', { fg = '#dec184' })
-vim.api.nvim_set_hl(0, 'DiagnosticInfo', { fg = '#74ade8' })
-vim.api.nvim_set_hl(0, 'DiagnosticHint', { fg = '#788ca6' })
-
 vim.keymap.set('n', '<leader>d', function()
   Snacks.picker.pick('diagnostics_buffer')
 end, { desc = 'Open diagnostics picker' }

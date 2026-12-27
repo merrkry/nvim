@@ -1,23 +1,38 @@
 ---@type LazySpec
 return {
-  'catppuccin/nvim',
-  name = 'catppuccin',
-  priority = 1000,
+  'navarasu/onedark.nvim',
   lazy = false,
+  priority = 1000,
   config = function()
-    require('catppuccin').setup({
-      flavour = 'frappe',
-      transparent_background = true,
-      float = {
-        transparent = true,
-        solid = true,
-      },
-      styles = {
-        comments = {},
-      },
-      auto_integrations = true,
-    })
+    vim.o.background = 'dark'
+    require('onedark').setup({
+      style = 'warm',
+      transparent = true,
+      code_style = { comments = 'none' },
+      highlights = {
+        NormalFloat = { bg = 'none' },
+        FloatBorder = { bg = 'none' },
+        Pmenu = { bg = 'none' },
 
-    vim.cmd.colorscheme('catppuccin-nvim')
+        -- https://github.com/zed-industries/zed/blob/main/assets/themes/one/one.json
+        DiagnosticError = { fg = '#d07277' },
+        DiagnosticWarn = { fg = '#dec184' },
+        DiagnosticInfo = { fg = '#74ade8' },
+        DiagnosticHint = { fg = '#788ca6' },
+
+        -- Highlight `{}` and `{var}` in Rust format strings.
+        ['@lsp.type.formatSpecifier.rust'] = { link = '@punctuation.bracket' },
+        ['@lsp.type.variable.rust'] = { link = '@variable' },
+
+        TreesitterContextBottom = { fmt = 'underline', sp = '$grey' },
+        BlinkPairsOrange = { fg = '$orange' },
+        BlinkPairsPurple = { fg = '$purple' },
+        BlinkPairsBlue = { fg = '$blue' },
+        BlinkPairsUnmatched = { fg = '$red' },
+        BlinkCmpMenuSelection = { link = 'Visual' },
+        RenderMarkdownH1Bg = { link = 'ColorColumn' },
+      },
+    })
+    vim.cmd.colorscheme('onedark')
   end,
 }
