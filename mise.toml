@@ -75,8 +75,9 @@ EOF
 [tasks.check-plugins]
 description = "Test integrations with plugins installed by mise run dev"
 run = [
+  "mise run dev -- -l tests/integration/lsp.lua",
   "mise run dev -- -l tests/integration/auto-save.lua",
   "mise run dev -- -l tests/integration/vscode.lua",
-  "mise run dev -- -l tests/integration/lsp.lua",
   "mise run dev -- -l tests/integration/comments.lua",
+  "mise run dev -- -l tests/integration/treesitter.lua",
 ]

@@ -24,11 +24,14 @@ local function enabled(plugin)
 			"plenary.nvim",
 			"nvim-surround",
 			"nvim-treesitter",
+			"ts-install.nvim",
 			"nvim-treesitter-textobjects",
 			"nvim-tree-pairs",
 		}, plugin.name)
 end
 
+-- lazy.nvim rebuilds runtimepath from existing directories before parsers are installed.
+vim.fn.mkdir(vim.fn.stdpath("data") .. "/site", "p")
 require("lazy").setup({
 	spec = { { import = "plugins" } },
 	defaults = { cond = enabled },

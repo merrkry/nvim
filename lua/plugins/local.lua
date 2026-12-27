@@ -20,4 +20,18 @@ return {
 		lazy = false,
 		opts = {},
 	},
+	{
+		"ts-install.nvim",
+		dev = true,
+		main = "ts_install",
+		dependencies = { "nvim-treesitter/nvim-treesitter" },
+		opts = {
+			vscode = not not vim.g.vscode,
+			ensure_installed = { "bash", "comment", "diff", "lua", "luadoc", "query", "regex", "vim", "vimdoc" },
+			for_filetype = function(ft)
+				local entry = require("lang").by_ft[ft]
+				return entry and entry.treesitter
+			end,
+		},
+	},
 }

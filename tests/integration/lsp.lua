@@ -1,5 +1,9 @@
 vim.go.loadplugins = true
 dofile("init.lua")
+local install = require("ts_install").install({})
+if install then
+	assert(install:wait(180000), "Failed to install base parsers")
+end
 
 assert(vim.lsp.is_enabled("typos_lsp") and vim.lsp.is_enabled("emmylua_ls"))
 assert(not vim.lsp.is_enabled("rust_analyzer"), "rustaceanvim owns Rust")
