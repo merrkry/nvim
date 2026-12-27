@@ -1,6 +1,7 @@
 ---@type LazySpec
 return {
   'nvim-mini/mini.nvim',
+  cond = true,
   priority = 900,
   config = function()
     local ai = require('mini.ai')

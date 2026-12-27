@@ -1,6 +1,7 @@
 ---@type LazySpec
 return {
   'max397574/better-escape.nvim',
+  cond = require('config.platform').mode ~= 'vscode',
   event = { 'InsertEnter', 'TermEnter' },
   opts = {
     timeout = 100,

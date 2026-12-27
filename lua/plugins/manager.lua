@@ -1,1 +1,1 @@
-return { 'folke/lazy.nvim', branch = 'main', version = '*' }
+return { 'folke/lazy.nvim', cond = true, branch = 'main', version = '*' }

@@ -1,6 +1,7 @@
 ---@type LazySpec
 return {
   'smoka7/hop.nvim',
+  cond = true,
   opts = {
     keys = 'etovxqpdygfblzhckisuran',
   },

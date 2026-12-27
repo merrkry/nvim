@@ -1,7 +1,8 @@
 ---@type LazySpec
 return {
   'drop-stones/im-switch.nvim',
-  dependencies = { 'nvim-lua/plenary.nvim' },
+  cond = true,
+  dependencies = { { 'nvim-lua/plenary.nvim', cond = true } },
   event = 'VeryLazy',
   opts = {
     linux = {

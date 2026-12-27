@@ -17,6 +17,7 @@ for _, dir in ipairs({ 'queries', 'parser' }) do
   assert(vim.uv.fs_symlink(installed .. '/site/' .. dir, data .. '/site/' .. dir, { dir = true }))
 end
 assert(not config.plugins["nvim-lspconfig"] and not config.plugins["oil.nvim"])
+local locked = vim.json.decode(table.concat(vim.fn.readfile(config.options.lockfile), '\n'))
 for _, plugin in ipairs(config.to_clean) do
-  assert(plugin.name ~= 'oil.nvim', 'VS Code marked standalone plugins for removal')
+  assert(not locked[plugin.name], 'VS Code marked a locked plugin for removal: ' .. plugin.name)
 end

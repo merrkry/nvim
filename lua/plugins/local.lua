@@ -19,6 +19,7 @@ return {
   },
   {
     'ts-install.nvim',
+    cond = true,
     dev = true,
     main = 'ts_install',
     lazy = false,

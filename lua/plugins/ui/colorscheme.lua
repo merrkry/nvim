@@ -1,6 +1,7 @@
 ---@type LazySpec
 return {
   'navarasu/onedark.nvim',
+  cond = require('config.platform').mode ~= 'vscode',
   lazy = false,
   priority = 1000,
   config = function()

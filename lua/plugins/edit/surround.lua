@@ -1,2 +1,2 @@
 ---@type LazySpec
-return { 'kylechui/nvim-surround', version = '*', event = 'VeryLazy', opts = {} }
+return { 'kylechui/nvim-surround', cond = true, version = '*', event = 'VeryLazy', opts = {} }

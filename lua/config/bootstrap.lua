@@ -12,35 +12,13 @@ if not vim.uv.fs_stat(path) then
 end
 vim.opt.rtp:prepend(path)
 
--- Use cond so reduced profiles never clean standalone plugins from the shared installation.
-local mode = require('config.platform').mode
-local function enabled(plugin)
-  if mode == 'full' then
-    return true
-  end
-  if mode == 'minimal' and (plugin.name == 'onedark.nvim' or plugin.name == 'better-escape.nvim') then
-    return true
-  end
-  return vim.list_contains({
-    'lazy.nvim',
-    'mini.nvim',
-    'hop.nvim',
-    'im-switch.nvim',
-    'plenary.nvim',
-    'nvim-surround',
-    'nvim-treesitter',
-    'ts-install.nvim',
-    'nvim-treesitter-textobjects',
-    'nvim-tree-pairs',
-  }, plugin.name)
-end
-
 -- lazy.nvim rebuilds runtimepath from existing directories before parsers are installed.
 vim.fn.mkdir(vim.fn.stdpath('data') .. '/site', 'p')
 local opts = {
   local_spec = false,
   spec = { { import = 'plugins' } },
-  defaults = { cond = enabled },
+  -- Shared plugins override cond in their specs. Lazy keeps the others installed.
+  defaults = { cond = require('config.platform').mode == 'full' },
   dev = { path = vim.fn.stdpath('config') .. '/local' },
   rocks = { enabled = false },
   change_detection = { enabled = false },
