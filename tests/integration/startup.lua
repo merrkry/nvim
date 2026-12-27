@@ -13,3 +13,11 @@ assert(vim.fn.maparg("gO", "n") ~= "", "LSP setup removed the insert-line mappin
 assert(vim.fn.maparg("<C-S>", "i", false, true).desc:find("Save"))
 assert(vim.deep_equal(require("lint").linters_by_ft["yaml.ghaction"], { "actionlint" }))
 assert(vim.deep_equal(require("conform").formatters_by_ft.cpp, { "clang-format" }))
+
+local pairs_plugin = require("blink.pairs")
+assert(pairs_plugin.library_available(), "Missing blink.pairs library")
+pairs_plugin.download = function()
+	return require("blink.lib.task").reject("download failed")
+end
+local ok, err = pcall(require("plugins.ui.blink-pairs")[1].build)
+assert(not ok and tostring(err):find("download failed", 1, true))

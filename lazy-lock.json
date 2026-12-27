@@ -34,7 +34,7 @@
   "nvim-early-retirement": { "branch": "main", "commit": "d73ddf7b8b776aa917947142873a05f733103757" },
   "nvim-lint": { "branch": "master", "commit": "232133d6aac0863e839abd81260c37da4c03f051" },
   "nvim-lsp-endhints": { "branch": "main", "commit": "3224a1c1b2fe1b067049764a154d4d727425fa6d" },
-  "nvim-lspconfig": { "branch": "master", "commit": "365820e65dc61d2468198bab7e1804951f1bc608" },
+  "nvim-lspconfig": { "branch": "master", "commit": "ce85f5b006762e285f6ec566939dedd922df16cc" },
   "nvim-origami": { "branch": "main", "commit": "a137d35eaabb7cd7be89228229c1aa5b057f5ed7" },
   "nvim-surround": { "branch": "main", "commit": "2e93e154de9ff326def6480a4358bfc149d5da2c" },
   "nvim-tree-pairs": { "branch": "main", "commit": "5fce834773cb31087cb0c2814a3462d1428e67b5" },
