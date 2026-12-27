@@ -71,3 +71,7 @@ EOF
   done
 } <<<"$paths"
 '''
+
+[tasks.check-plugins]
+description = "Test integrations with plugins installed by mise run dev"
+run = 'mise run dev -- -l tests/integration/auto-save.lua'

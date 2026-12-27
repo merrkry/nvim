@@ -64,7 +64,7 @@ return {
 
 					return true
 				end,
-				write_all_buffers = true,
+				write_all_buffers = false,
 				noautocmd = true, -- avoid conflict with format on save
 				debounce_delay = 4000,
 			})
