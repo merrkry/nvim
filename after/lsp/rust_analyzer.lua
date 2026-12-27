@@ -1,33 +1,14 @@
 ---@type vim.lsp.Config
 return {
   settings = {
-    -- NOTE: rust-analyzer does expect settings to be under the "rust-analyzer" key.
-    ["rust-analyzer"] = {
+    ['rust-analyzer'] = {
       checkOnSave = false,
-      check = {
-        command = 'clippy',
-        extraArgs = {
-          '--',
-          '-W',
-          'clippy::pedantic',
-          -- "-W",
-					-- "clippy::restriction",
-          '-W',
-          'clippy::nursery',
-          -- "-W",
-					-- "clippy::cargo",
-        },
-      },
-      diagnostics = { experimental = { enable = true } },
+      check = { command = 'clippy' },
       inlayHints = {
         closingBraceHints = { minLines = 8 },
         closureReturnTypeHints = { enable = 'with_block' },
         discriminantHints = { enable = 'fieldless' },
         lifetimeElisionHints = { enable = 'skip_trivial' },
-      },
-      rustfmt = {
-        extraArgs = { '--unstable-features' },
-        rangeFormatting = { enable = true },
       },
     },
   },

@@ -11,11 +11,11 @@
 local languages = {
   {
     ft = { 'c', 'cpp' },
-    lsp = { 'clangd' },
+    lsp = { 'clice' },
     formatters = { 'clang-format' },
   },
-  -- roslyn.nvim and rustaceanvim start their own servers.
-  { ft = { 'cs' }, formatters = {}, lineWidth = 120 },
+  -- roslyn.nvim starts its own server.
+  { ft = { 'cs' }, lineWidth = 120 },
   { ft = { 'css' }, formatters = { 'oxfmt' }, lineWidth = 100 },
   { ft = { 'csv' }, treesitter = false },
   -- goimports sometimes deletes used imports.
@@ -48,7 +48,13 @@ local languages = {
     formatters = { 'ruff_format', 'ruff_organize_imports' },
     lineWidth = 88,
   },
-  { ft = { 'rust' }, formatters = { 'rustfmt' }, lineWidth = 100 },
+  {
+    ft = { 'rust' },
+    lsp = { 'rust_glancer' },
+    formatters = { 'rustfmt' },
+    linters = { 'clippy' },
+    lineWidth = 100,
+  },
   { ft = { 'sh' }, lsp = { 'bashls' }, formatters = { 'shfmt' } },
   {
     ft = { 'bib', 'cls', 'sty', 'tex' },

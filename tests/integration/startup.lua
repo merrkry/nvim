@@ -6,7 +6,12 @@ if install then
 end
 
 assert(vim.lsp.is_enabled('typos_lsp') and vim.lsp.is_enabled('emmylua_ls'))
-assert(not vim.lsp.is_enabled('rust_analyzer'), 'rustaceanvim owns Rust')
+assert(vim.lsp.is_enabled('clice') and vim.lsp.is_enabled('rust_glancer'))
+assert(not vim.lsp.is_enabled('rust_analyzer') and not vim.lsp.is_enabled('clangd'))
+assert(vim.deep_equal(vim.tbl_get(vim.lsp.config, 'clice', 'cmd'), { 'clice', 'serve' }))
+assert(
+  vim.deep_equal(vim.tbl_get(vim.lsp.config, 'rust_glancer', 'cmd'), { 'rust-glancer', 'lsp' })
+)
 assert(
   vim.tbl_get(
     vim.lsp.config, 'emmylua_ls', 'capabilities', 'textDocument', 'completion', 'completionItem',

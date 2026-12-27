@@ -15,18 +15,4 @@ return {
       })
     end,
   },
-  {
-    'mrcjkb/rustaceanvim',
-    version = '*',
-    lazy = false,
-    config = function()
-      vim.g.rustaceanvim = function()
-        return {
-          server = {
-            default_settings = assert(vim.lsp.config["rust_analyzer"]).settings,
-          },
-        }
-      end
-    end,
-  },
 }

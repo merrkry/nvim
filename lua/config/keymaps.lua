@@ -99,11 +99,7 @@ if mode == 'full' then
     -- also triggers format-on-save etc. before linting.
     vim.cmd.wall()
 
-    if vim.bo.filetype == 'rust' then
-      vim.cmd.RustLsp({ 'flyCheck', 'run' })
-    else
-      require('lint').try_lint()
-    end
+    require('lint').try_lint()
   end, { desc = 'Flycheck' }
   )
   map('x', '<leader>l', function()
