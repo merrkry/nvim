@@ -5,6 +5,7 @@ vim.o.smartcase = true
 vim.o.infercase = true
 
 vim.o.inccommand = "split"
+vim.treesitter.language.register("latex", { "cls", "sty" })
 
 if vim.g.vscode then
 	return

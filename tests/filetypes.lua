@@ -21,3 +21,7 @@ assert(vim.list_contains(lang.default_lsps, "typos_lsp"))
 assert(#lang.default_lsps == #vim.list.unique(lang.default_lsps))
 assert(lang.by_ft.typescript.inlayHints == false)
 assert(lang.by_ft.python.lineWidth == 88)
+
+for _, ft in ipairs({ "cls", "sty" }) do
+	assert(vim.treesitter.language.get_lang(ft) == "latex", "Missing LaTeX alias for " .. ft)
+end
