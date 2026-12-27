@@ -1,8 +1,8 @@
 ---@type LazySpec
 return {
-	{
-		"yorickpeterse/nvim-tree-pairs",
-		event = "VeryLazy",
-		opts = {},
-	},
+  {
+    'yorickpeterse/nvim-tree-pairs',
+    event = 'VeryLazy',
+    opts = {},
+  },
 }

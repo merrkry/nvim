@@ -1,34 +1,39 @@
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
-vim.keymap.set("n", "<S-l>", "gt", { remap = true })
-vim.keymap.set("n", "<S-h>", "gT", { remap = true })
+vim.keymap.set('n', '<S-l>', 'gt', { remap = true })
+vim.keymap.set('n', '<S-h>', 'gT', { remap = true })
 
 if vim.g.vscode then
-	return
+  return
 end
 
-vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
-vim.keymap.set("n", "<C-s>", require("config.save").update, { desc = "Save without hooks" })
-vim.keymap.set({ "i", "x" }, "<C-s>", "<Esc><C-s>", { remap = true, desc = "Save and go to Normal mode" })
+vim.keymap.set('n', '<C-s>', require('config.save').update, { desc = 'Save without hooks' })
+vim.keymap.set({ 'i', 'x' }, '<C-s>', '<Esc><C-s>', {
+  remap = true,
+  desc = 'Save and go to Normal mode',
+})
 
-vim.keymap.set({ "n" }, "<leader>l", function()
-	-- Save all buffers to work with linters that don't rely on stdin,
-	-- also triggers format-on-save etc. before linting.
-	vim.cmd.wall()
+vim.keymap.set({ 'n' }, '<leader>l', function()
+  -- Save all buffers to work with linters that don't rely on stdin,
+  -- also triggers format-on-save etc. before linting.
+  vim.cmd.wall()
 
-	if vim.bo.filetype == "rust" then
-		vim.cmd.RustLsp({ "flyCheck", "run" })
-	else
-		require("lint").try_lint()
-	end
-end, { desc = "Flycheck" })
-vim.keymap.set("x", "<leader>l", function()
-	require("conform").format()
-end, { desc = "Range format" })
+  if vim.bo.filetype == 'rust' then
+    vim.cmd.RustLsp({ 'flyCheck', 'run' })
+  else
+    require('lint').try_lint()
+  end
+end, { desc = 'Flycheck' }
+)
+vim.keymap.set('x', '<leader>l', function()
+  require('conform').format()
+end, { desc = 'Range format' }
+)
 
-vim.keymap.set("n", "<leader>ta", "<cmd>tabnew<CR>", { desc = "Create new tab" })
-vim.keymap.set("n", "<leader>tx", "<cmd>tabclose<CR>", { desc = "Close current tab" })
+vim.keymap.set('n', '<leader>ta', '<cmd>tabnew<CR>', { desc = 'Create new tab' })
+vim.keymap.set('n', '<leader>tx', '<cmd>tabclose<CR>', { desc = 'Close current tab' })
 
-vim.keymap.set("n", "q", "<Nop>")
-vim.keymap.set("n", "Q", "q")
+vim.keymap.set('n', 'q', '<Nop>')
+vim.keymap.set('n', 'Q', 'q')

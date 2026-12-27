@@ -116,10 +116,10 @@ local function reinstall(plugin)
   local stat = assert(vim.uv.fs_lstat(dir))
   assert(stat.type == 'directory', 'Refusing to replace a symlink: ' .. dir)
   assert(vim.uv.fs_stat(dir .. '/.git'), 'Not a Git checkout: ' .. dir)
-    local status = vim.system({ 'git', 'status', '--porcelain' }, {
-      cwd = dir,
-    }):wait()
-    assert(status.code == 0 and status.stdout == '', 'Check local changes in ' .. dir)
+  local status = vim.system({ 'git', 'status', '--porcelain' }, {
+    cwd = dir,
+  }):wait()
+  assert(status.code == 0 and status.stdout == '', 'Check local changes in ' .. dir)
   local backup = vim.fn.stdpath('data') .. '/reinstall-' .. plugin.name
   assert(not vim.uv.fs_lstat(backup), 'Previous backup exists: ' .. backup)
   assert(vim.uv.fs_rename(dir, backup))
@@ -158,7 +158,10 @@ end
 if action == 'restore' then
   for _, key in ipairs(names) do
     if not config.plugins[key]._.is_local then
-      assert(assert(git.info(config.plugins[key].dir)).commit == original[key].commit, 'Revision mismatch: ' .. key)
+      assert(
+        assert(git.info(config.plugins[key].dir)).commit == original[key].commit,
+        'Revision mismatch: ' .. key
+      )
     end
   end
   return

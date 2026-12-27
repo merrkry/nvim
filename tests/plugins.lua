@@ -44,10 +44,12 @@ for _, file in ipairs(files) do
   vim.fn.mkdir(vim.fs.dirname(config .. '/' .. file), 'p')
   assert(vim.uv.fs_copyfile(file, config .. '/' .. file))
 end
-write(config .. '/init.lua', [[
+write(
+  config .. '/init.lua', [[
 local opts = require('config.bootstrap')
 require('lazy').setup(opts)
-]])
+]]
+)
 
 local cache = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
 local revision = lock()['lazy.nvim'].commit

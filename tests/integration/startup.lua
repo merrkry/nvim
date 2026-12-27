@@ -1,23 +1,30 @@
 vim.go.loadplugins = true
-dofile("init.lua")
-local install = require("ts_install").install({})
+dofile('init.lua')
+local install = require('ts_install').install({})
 if install then
-	assert(install:wait(180000), "Failed to install base parsers")
+  assert(install:wait(180000), 'Failed to install base parsers')
 end
 
-assert(vim.lsp.is_enabled("typos_lsp") and vim.lsp.is_enabled("emmylua_ls"))
-assert(not vim.lsp.is_enabled("rust_analyzer"), "rustaceanvim owns Rust")
-assert(vim.tbl_get(vim.lsp.config, "emmylua_ls", "capabilities", "textDocument", "completion", "completionItem", "snippetSupport"))
-assert(vim.tbl_get(vim.lsp.config, "nixd", "settings", "nixd", "formatting", "command", 1) == "nixfmt")
-assert(vim.fn.maparg("gO", "n") ~= "", "LSP setup removed the insert-line mapping")
-assert(vim.fn.maparg("<C-S>", "i", false, true).desc:find("Save"))
-assert(vim.deep_equal(require("lint").linters_by_ft["yaml.ghaction"], { "actionlint" }))
-assert(vim.deep_equal(require("conform").formatters_by_ft.cpp, { "clang-format" }))
+assert(vim.lsp.is_enabled('typos_lsp') and vim.lsp.is_enabled('emmylua_ls'))
+assert(not vim.lsp.is_enabled('rust_analyzer'), 'rustaceanvim owns Rust')
+assert(
+  vim.tbl_get(
+    vim.lsp.config, 'emmylua_ls', 'capabilities', 'textDocument', 'completion', 'completionItem',
+    'snippetSupport'
+  )
+)
+assert(
+  vim.tbl_get(vim.lsp.config, 'nixd', 'settings', 'nixd', 'formatting', 'command', 1) == 'nixfmt'
+)
+assert(vim.fn.maparg('gO', 'n') ~= '', 'LSP setup removed the insert-line mapping')
+assert(vim.fn.maparg('<C-S>', 'i', false, true).desc:find('Save'))
+assert(vim.deep_equal(require('lint').linters_by_ft["yaml.ghaction"], { 'actionlint' }))
+assert(vim.deep_equal(require('conform').formatters_by_ft.cpp, { 'clang-format' }))
 
-local pairs_plugin = require("blink.pairs")
-assert(pairs_plugin.library_available(), "Missing blink.pairs library")
+local pairs_plugin = require('blink.pairs')
+assert(pairs_plugin.library_available(), 'Missing blink.pairs library')
 pairs_plugin.download = function()
-	return require("blink.lib.task").reject("download failed")
+  return require('blink.lib.task').reject('download failed')
 end
-local ok, err = pcall(require("plugins.ui.blink-pairs")[1].build)
-assert(not ok and tostring(err):find("download failed", 1, true))
+local ok, err = pcall(require('plugins.ui.blink-pairs')[1].build)
+assert(not ok and tostring(err):find('download failed', 1, true))

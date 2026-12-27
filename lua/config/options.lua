@@ -4,11 +4,11 @@ vim.o.ignorecase = true
 vim.o.smartcase = true
 vim.o.infercase = true
 
-vim.o.inccommand = "split"
-vim.treesitter.language.register("latex", { "cls", "sty" })
+vim.o.inccommand = 'split'
+vim.treesitter.language.register('latex', { 'cls', 'sty' })
 
 if vim.g.vscode then
-	return
+  return
 end
 
 -- mini.basics used as baseline.
@@ -33,26 +33,26 @@ vim.o.swapfile = false
 
 vim.o.showtabline = 2 -- always
 
-vim.o.winborder = "rounded"
+vim.o.winborder = 'rounded'
 
 -- Ref: https://xxiaoa.github.io/posts/4ac5e739/
-vim.api.nvim_create_autocmd("FileType", {
-	callback = function()
-		-- Hitting <CR> inherits comment environment.
-		vim.opt.formatoptions:append("r")
-		-- Hitting o/O gives blank new line.
-		vim.opt.formatoptions:remove("o")
-	end,
+vim.api.nvim_create_autocmd('FileType', {
+  callback = function()
+    -- Hitting <CR> inherits comment environment.
+    vim.opt.formatoptions:append('r')
+    -- Hitting o/O gives blank new line.
+    vim.opt.formatoptions:remove('o')
+  end,
 })
 
 vim.filetype.add({
-	pattern = {
-		[".*/%.github/workflows/.*%.ya?ml"] = "yaml.ghaction",
-		[".*%.ya?ml%.enc"] = "yaml",
-	},
+  pattern = {
+    [".*/%.github/workflows/.*%.ya?ml"] = 'yaml.ghaction',
+    [".*%.ya?ml%.enc"] = 'yaml',
+  },
 })
 
 vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
 
-require("vim._core.ui2").enable({})
+require('vim._core.ui2').enable({})

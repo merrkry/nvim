@@ -1,15 +1,15 @@
 ---@type LazySpec
 return {
-	{
-		"nvim-treesitter/nvim-treesitter-textobjects",
-		branch = "main",
-		dependencies = { "nvim-treesitter/nvim-treesitter" },
-		-- mini.ai reads this plugin's textobjects queries directly.
+  {
+    'nvim-treesitter/nvim-treesitter-textobjects',
+    branch = 'main',
+    dependencies = { 'nvim-treesitter/nvim-treesitter' },
+    -- mini.ai reads this plugin's textobjects queries directly.
 		-- opts = {
 		-- 	select = {
 		-- 		lookahead = true,
 		-- 		include_surrounding_whitespace = false,
 		-- 	},
 		-- },
-	},
+  },
 }

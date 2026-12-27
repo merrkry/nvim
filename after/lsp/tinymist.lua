@@ -1,6 +1,6 @@
 ---@type vim.lsp.Config
 return {
-	settings = {
-		formatterMode = "typstyle",
-	},
+  settings = {
+    formatterMode = 'typstyle',
+  },
 }

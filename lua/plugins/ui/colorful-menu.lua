@@ -1,7 +1,7 @@
 ---@type LazySpec
 return {
-	{
-		"xzbdmw/colorful-menu.nvim",
-		lazy = true,
-	},
+  {
+    'xzbdmw/colorful-menu.nvim',
+    lazy = true,
+  },
 }
