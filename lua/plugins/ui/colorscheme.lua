@@ -16,7 +16,7 @@ return {
         Pmenu = { bg = 'none' },
         TabLine = { link = 'Normal' },
         TabLineFill = { link = 'Normal' },
-        TabLineSel = { fg = '$fg', bg = '$bg_d' },
+        TabLineSel = { fg = '$fg', bg = '$bg2' },
 
         -- https://github.com/zed-industries/zed/blob/main/assets/themes/one/one.json
         DiagnosticError = { fg = '#d07277' },
