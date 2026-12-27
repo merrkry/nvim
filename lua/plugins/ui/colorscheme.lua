@@ -14,6 +14,9 @@ return {
         NormalFloat = { bg = 'none' },
         FloatBorder = { bg = 'none' },
         Pmenu = { bg = 'none' },
+        TabLine = { link = 'Normal' },
+        TabLineFill = { link = 'Normal' },
+        TabLineSel = { fg = '$fg', bg = '$bg_d' },
 
         -- https://github.com/zed-industries/zed/blob/main/assets/themes/one/one.json
         DiagnosticError = { fg = '#d07277' },
