@@ -13,14 +13,6 @@ return {
 		},
 	},
 	{
-		"lsp-progress.nvim",
-		dev = true,
-		main = "lsp_progress",
-		enabled = false,
-		lazy = false,
-		opts = {},
-	},
-	{
 		"ts-install.nvim",
 		dev = true,
 		main = "ts_install",
