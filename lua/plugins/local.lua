@@ -7,7 +7,7 @@ return {
 		lazy = false,
 		opts = {
 			widths = function(buf)
-				local config = require("lang").by_ft()[vim.bo[buf].filetype]
+				local config = require("lang").by_ft[vim.bo[buf].filetype]
 				return config and config.lineWidth or 100
 			end,
 		},

@@ -2,10 +2,10 @@
 return {
 	{
 		"stevearc/conform.nvim",
-		event = "VeryLazy",
+		lazy = false,
 		config = function()
 			local conform = require("conform")
-			local formatters_by_ft = require("lang").formatters_by_ft()
+			local formatters_by_ft = require("lang").formatters_by_ft
 			-- `_` or `*` breaks `lsp_fallback` because every ft will have at least one formatter.
 			-- formatters_by_ft["_"] = { "trim_whitespace" }
 

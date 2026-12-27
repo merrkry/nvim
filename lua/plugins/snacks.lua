@@ -36,11 +36,12 @@ local opts = {
 		},
 	},
 	quickfile = {
-		exclude = require("lang").treesitter_excludes(),
+		exclude = require("lang").treesitter_excludes,
 	},
 	rename = {},
 	statuscolumn = {},
 	terminal = {},
+	words = { modes = { "n", "i" } },
 }
 
 ---@type LazySpec

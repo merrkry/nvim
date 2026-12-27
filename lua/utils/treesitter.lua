@@ -104,7 +104,7 @@ end
 function M.setup()
 	local treesitter = require("nvim-treesitter")
 	local available = to_set(treesitter.get_available())
-	local excluded = to_set(require("lang").treesitter_excludes())
+	local excluded = to_set(require("lang").treesitter_excludes)
 	-- install() reloads parser metadata even when both artifacts already exist.
 	-- Cache nvim-treesitter's install directories and attach directly on the common path.
 	refresh_installed()
