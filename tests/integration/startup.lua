@@ -2,7 +2,12 @@ vim.go.loadplugins = true
 dofile('init.lua')
 local install = require('ts_install').install({})
 if install then
-  assert(install:wait(180000), 'Failed to install base parsers')
+  assert(install:wait(180000), 'Failed to install configured parsers')
+end
+
+for _, name in ipairs(require('lang').parsers()) do
+  assert(vim.treesitter.language.add(name), 'Cannot load parser: ' .. name)
+  assert(vim.treesitter.query.get(name, 'highlights'), 'Missing highlights: ' .. name)
 end
 
 assert(vim.lsp.is_enabled('typos_lsp') and vim.lsp.is_enabled('emmylua_ls'))

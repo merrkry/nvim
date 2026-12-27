@@ -5,9 +5,11 @@ return {
     dependencies = { 'nvim-treesitter/nvim-treesitter' },
     event = { 'BufReadPost', 'BufNewFile' },
     opts = {
-      max_lines = 8,
-      min_window_height = 32,
-      multiline_threshold = 4,
+      mode = 'topline',
+      multiwindow = true,
+      max_lines = 5,
+      multiline_threshold = 1,
+      trim_scope = 'inner',
     },
   },
 }

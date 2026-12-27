@@ -1,4 +1,5 @@
 local lang = require('lang')
+local mode = require('config.platform').mode
 
 ---@type LazySpec
 return {
@@ -20,24 +21,17 @@ return {
     'ts-install.nvim',
     dev = true,
     main = 'ts_install',
+    lazy = false,
     dependencies = { 'nvim-treesitter/nvim-treesitter' },
-    opts = {
-      vscode = require('config.platform').mode == 'vscode',
-      ensure_installed = {
-        'bash',
-        'comment',
-        'diff',
-        'lua',
-        'luadoc',
-        'query',
-        'regex',
-        'vim',
-        'vimdoc',
-      },
-      for_filetype = function(ft)
-        local entry = lang.by_ft[ft]
-        return entry and entry.treesitter
-      end,
-    },
+    opts = function()
+      return {
+        vscode = mode == 'vscode',
+        ensure_installed = lang.parsers(),
+        for_filetype = function(ft)
+          local entry = lang.by_ft[ft]
+          return entry and entry.treesitter
+        end,
+      }
+    end,
   },
 }

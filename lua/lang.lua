@@ -102,4 +102,17 @@ function M.setup()
   vim.treesitter.language.register('latex', { 'cls', 'sty' })
 end
 
+-- Resolve aliases only after nvim-treesitter has registered its filetypes.
+---@return string[]
+function M.parsers()
+  local parsers = { 'bash', 'comment', 'diff', 'lua', 'luadoc', 'query', 'regex', 'vim', 'vimdoc' }
+  for ft, entry in vim.spairs(M.by_ft) do
+    if entry.treesitter ~= false then
+      table.insert(parsers, vim.treesitter.language.get_lang(ft))
+      vim.list_extend(parsers, entry.treesitter or {})
+    end
+  end
+  return vim.list.unique(parsers)
+end
+
 return M
