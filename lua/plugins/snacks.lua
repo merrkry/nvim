@@ -46,61 +46,59 @@ local opts = {
 
 ---@type LazySpec
 return {
-  {
-    'folke/snacks.nvim',
-    priority = 900,
-    lazy = false,
-    opts = opts,
-    keys = {
-      {
-        '<leader>n',
-        function()
-          Snacks.notifier.show_history()
-        end,
-        desc = 'Show notification history',
-      },
-      {
-        '<leader>j',
-        function()
-          Snacks.picker.jumps()
-        end,
-        desc = 'Open jumplist picker',
-      },
-      {
-        "<leader>'",
-        function()
-          Snacks.picker.resume()
-        end,
-        desc = 'Resume last picker',
-      },
-      {
-        '<leader>/',
-        function()
-          Snacks.picker.grep()
-        end,
-        desc = 'Global search in workspace folder',
-      },
-      {
-        '<leader>?',
-        function()
-          Snacks.picker.command_history()
-        end,
-        desc = 'Open command history picker',
-      },
-      {
-        '<leader>b',
-        function()
-          Snacks.picker.buffers()
-        end,
-        desc = 'Open buffer picker',
-      },
-      {
-        '<leader>m',
-        function()
-          Snacks.picker.marks()
-        end,
-        desc = 'Open mark picker',
-      },
+  'folke/snacks.nvim',
+  priority = 900,
+  lazy = false,
+  opts = opts,
+  keys = {
+    {
+      '<leader>n',
+      function()
+        Snacks.notifier.show_history()
+      end,
+      desc = 'Show notification history',
+    },
+    {
+      '<leader>j',
+      function()
+        Snacks.picker.jumps()
+      end,
+      desc = 'Open jumplist picker',
+    },
+    {
+      "<leader>'",
+      function()
+        Snacks.picker.resume()
+      end,
+      desc = 'Resume last picker',
+    },
+    {
+      '<leader>/',
+      function()
+        Snacks.picker.grep()
+      end,
+      desc = 'Global search in workspace folder',
+    },
+    {
+      '<leader>?',
+      function()
+        Snacks.picker.command_history()
+      end,
+      desc = 'Open command history picker',
+    },
+    {
+      '<leader>b',
+      function()
+        Snacks.picker.buffers()
+      end,
+      desc = 'Open buffer picker',
+    },
+    {
+      '<leader>m',
+      function()
+        Snacks.picker.marks()
+      end,
+      desc = 'Open mark picker',
     },
   },
 }

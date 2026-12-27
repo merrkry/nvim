@@ -36,5 +36,5 @@ assert(pairs_plugin.library_available(), 'Missing blink.pairs library')
 pairs_plugin.download = function()
   return require('blink.lib.task').reject('download failed')
 end
-local ok, err = pcall(require('plugins.ui.blink-pairs')[1].build)
+local ok, err = pcall(require('plugins.ui.blink-pairs').build)
 assert(not ok and tostring(err):find('download failed', 1, true))
