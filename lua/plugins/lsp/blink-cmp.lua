@@ -128,7 +128,7 @@ return {
 		-- build = "cargo +nightly build --release",
 		-- build = 'nix run .#build-plugin',
 
-		event = require("config.events").lazy_file,
+		lazy = false,
 
 		opts = opts,
 		opts_extend = { "sources.default" },

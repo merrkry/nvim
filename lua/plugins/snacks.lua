@@ -1,61 +1,47 @@
 local file_filters = require("utils.file_filters")
 
 ---@type snacks.Config
-local opts = {}
-
-if not vim.g.vscode then
-	---@module 'snacks'
-	---@type snacks.Config
-	local extra_opts = {
-		bigfile = {
-			size = 4 * 1024 * 1024,
+local opts = {
+	bigfile = {
+		size = 4 * 1024 * 1024,
+	},
+	indent = {
+		animate = {
+			enabled = false,
 		},
-		indent = {
-			animate = {
-				enabled = false,
-			},
+	},
+	input = {},
+	notifier = {},
+	picker = {
+		limit_live = 1024,
+		sources = {
+			files = file_filters.file_picker_options(),
+			grep = file_filters.grep_options(),
 		},
-		input = {},
-		notifier = {},
-		picker = {
-			limit_live = 1024,
-			sources = {
-				files = file_filters.file_picker_options(),
-				grep = file_filters.grep_options(),
-			},
-			ui_select = true,
-			win = {
-				input = {
-					keys = {
-						["<A-h>"] = false,
-						["<A-i>"] = { "toggle_ignored", mode = { "n", "i" } },
-						["<Esc>"] = { "close", mode = { "n", "i" } },
-					},
+		ui_select = true,
+		win = {
+			input = {
+				keys = {
+					["<A-h>"] = false,
+					["<A-i>"] = { "toggle_ignored", mode = { "n", "i" } },
+					["<Esc>"] = { "close", mode = { "n", "i" } },
 				},
-				list = {
-					keys = {
-						["<A-h>"] = false,
-						["<A-i>"] = "toggle_ignored",
-					},
+			},
+			list = {
+				keys = {
+					["<A-h>"] = false,
+					["<A-i>"] = "toggle_ignored",
 				},
 			},
 		},
-		quickfile = {
-			exclude = require("lang").treesitter_excludes(),
-		},
-		rename = {},
-		statuscolumn = {},
-		terminal = {},
-	}
-	opts = vim.tbl_deep_extend("error", opts, extra_opts)
-end
-
-vim.api.nvim_create_autocmd("User", {
-	pattern = "MiniFilesActionRename",
-	callback = function(event)
-		Snacks.rename.on_rename_file(event.data.from, event.data.to)
-	end,
-})
+	},
+	quickfile = {
+		exclude = require("lang").treesitter_excludes(),
+	},
+	rename = {},
+	statuscolumn = {},
+	terminal = {},
+}
 
 ---@type LazySpec
 return {

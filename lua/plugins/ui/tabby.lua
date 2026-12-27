@@ -2,7 +2,6 @@
 return {
 	"nanozuki/tabby.nvim",
 	version = "2.*",
-	event = require("config.events").lazy_file,
 	config = function()
 		local theme = {
 			fill = "TabLineFill",

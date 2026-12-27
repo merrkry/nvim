@@ -3,8 +3,9 @@ return {
 	{
 		"nvim-treesitter/nvim-treesitter",
 		branch = "main",
-		build = ":TSUpdate",
-		event = require("config.events").lazy_file,
+		build = function()
+			assert(require("nvim-treesitter").update():wait(300000), "Tree-sitter update failed")
+		end,
 		config = function()
 			local utils = require("utils.treesitter")
 

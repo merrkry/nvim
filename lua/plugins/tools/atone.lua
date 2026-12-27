@@ -15,7 +15,7 @@ return {
 			},
 		},
 		keys = {
-			{ "<leader>u", "<cmd>Aton toggle<cr>", desc = "Open undotree" },
+			{ "<leader>u", "<cmd>Atone toggle<cr>", desc = "Open undotree" },
 		},
 	},
 }

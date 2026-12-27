@@ -41,6 +41,7 @@ return {
 			})
 		end,
 		opts = {
+			use_as_default_explorer = false,
 			auto_confirm_simple_mutation = true,
 			extensions = {
 				git = { enabled = false },

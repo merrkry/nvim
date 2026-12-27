@@ -18,14 +18,16 @@ return {
 	{
 		"mrcjkb/rustaceanvim",
 		version = "*",
-		ft = { "rust" },
+		lazy = false,
 		config = function()
-			vim.g.rustaceanvim = {
-				server = {
-					---@diagnostic disable-next-line: undefined-field
-					default_settings = vim.lsp.config["rust_analyzer"].settings,
-				},
-			}
+			vim.g.rustaceanvim = function()
+				return {
+					server = {
+						---@diagnostic disable-next-line: undefined-field
+						default_settings = vim.lsp.config["rust_analyzer"].settings,
+					},
+				}
+			end
 		end,
 	},
 }

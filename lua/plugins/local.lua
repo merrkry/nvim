@@ -1,10 +1,8 @@
--- Resolve from this spec so deployments and development worktrees use their own plugins.
-local root = vim.fs.dirname(vim.fs.dirname(vim.fs.dirname(assert(debug.getinfo(1, "S")).source:sub(2))))
-
 ---@type LazySpec
 return {
 	{
-		dir = root .. "/local/wrap-guides.nvim",
+		"wrap-guides.nvim",
+		dev = true,
 		main = "wrap_guides",
 		lazy = false,
 		opts = {
@@ -15,7 +13,8 @@ return {
 		},
 	},
 	{
-		dir = root .. "/local/lsp-progress.nvim",
+		"lsp-progress.nvim",
+		dev = true,
 		main = "lsp_progress",
 		enabled = false,
 		lazy = false,
